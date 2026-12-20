@@ -1,0 +1,52 @@
+name: unpack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack site
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil
+          z = pathlib.Path('birr-site.zip')
+          out = pathlib.Path('/tmp/site')
+          out.mkdir(exist_ok=True)
+          with zipfile.ZipFile(z) as f:
+              for n in f.namelist():
+                  p = pathlib.PurePosixPath(n)
+                  if p.is_absolute() or '..' in p.parts:
+                      raise SystemExit('bad path ' + n)
+              f.extractall(out)
+          for p in list(out.rglob('__MACOSX')):
+              shutil.rmtree(p, ignore_errors=True)
+          for p in list(out.rglob('.DS_Store')):
+              p.unlink()
+          root = out
+          if not (root / 'index.html').exists():
+              cands = [p.parent for p in out.rglob('index.html')]
+              if len(cands) != 1:
+                  raise SystemExit('index.html candidates: %r' % (cands,))
+              root = cands[0]
+          print('site root:', root)
+          for p in sorted(root.rglob('*')):
+              if p.is_file():
+                  print(p.relative_to(root))
+          for p in root.iterdir():
+              dest = pathlib.Path(p.name)
+              if p.is_dir():
+                  shutil.copytree(p, dest, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(p, dest)
+          if not (root / 'README.md').exists() and pathlib.Path('README.md').exists():
+              pathlib.Path('README.md').unlink()
+          z.unlink()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Add site files"
+          git push
