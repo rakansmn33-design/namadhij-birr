@@ -59,5 +59,4 @@
   }
   window.NamadhijSync = { getDoc: getDoc, putDoc: putDoc, localStorageDoc: localStorageDoc };
 })();
-/* ربط مفاتيح برامج جمعيات البر بمستنداتها في قاعدة نماذج الأعمال */
 ['ben','msg','prj','spn','vis','tsk'].forEach(function(k){ window.NamadhijSync.localStorageDoc('birr-'+k, k); });
