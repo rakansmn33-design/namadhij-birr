@@ -1,0 +1,38 @@
+:root{--g:#14503a;--gold:#c9a24b;--bg:#f6f1e7;--card:#fffdf8;--tx:#1c2b24;--mut:#6b756f;--bd:#e4dcc9;--sh:0 4px 18px #14503a1a;--rd:#b3412f}
+[data-t=d]{--bg:#0f1a15;--card:#17251e;--tx:#ece6d6;--mut:#9fb0a6;--bd:#2a3d33;--sh:0 4px 18px #0006;--g:#2f8f6b}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.7 Tajawal,sans-serif;background:var(--bg);color:var(--tx);transition:background .3s}
+h1,h2,h3,.brand{font-family:Amiri,serif;color:var(--g);line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--g);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.btn.o{background:none;color:var(--g);border:1.5px solid var(--g)}.btn.s{min-height:40px;padding:4px 12px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;box-shadow:var(--sh);margin-bottom:12px;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.app{display:flex;min-height:100vh}
+main{flex:1;max-width:1100px;margin:auto;padding:14px 14px 96px;width:100%;min-width:0}
+.side{display:none}
+.bot{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--bd);z-index:5}
+.bot button{flex:1;background:none;border:0;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:12px;min-height:60px;color:var(--mut);cursor:pointer}
+.bot i,.side i{font-style:normal;font-size:22px}
+.on{color:var(--g)!important;font-weight:700}
+@media(min-width:900px){.side{display:flex;flex-direction:column;gap:6px;width:250px;padding:24px 14px;background:var(--card);border-inline-end:1px solid var(--bd);position:sticky;top:0;height:100vh}.bot{display:none}.side button{background:none;border:0;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;min-height:48px;color:var(--mut);cursor:pointer}.side .on{background:var(--bg)}.brand{font-size:24px;margin-bottom:14px}main{padding-bottom:32px}}
+@media(min-width:1600px){html{font-size:20px}main{max-width:1500px}}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.home{color:var(--g);text-decoration:none;font-size:14px;font-weight:700}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);cursor:pointer}
+.note{background:#c9a24b22;border:1px solid var(--gold);border-radius:12px;padding:8px 12px;font-size:13px;margin-bottom:12px}
+.tag{display:inline-block;padding:1px 10px;border-radius:99px;font-size:13px;background:var(--bg);border:1px solid var(--bd);margin-inline-end:4px}
+.ok{color:#fff;background:#2f8f6b;border-color:#2f8f6b}.wr{background:var(--gold);border-color:var(--gold);color:#222}.rk{background:var(--rd);border-color:var(--rd);color:#fff}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--gold));transition:width .5s}
+.lb{display:flex;justify-content:space-between;font-size:14px}
+.flt{display:flex;flex-wrap:wrap;gap:8px}.flt>*{flex:1 1 150px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);min-height:46px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ov{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:9;padding:12px}
+.md{width:100%;max-width:480px;max-height:90vh;overflow:auto}.md label{display:block;margin:8px 0;font-size:14px}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--g);color:#fff;padding:10px 20px;border-radius:99px;z-index:10}
+.hero{background:linear-gradient(135deg,var(--g),#0c3426);color:#fff;border-radius:24px;padding:28px 20px;margin-bottom:14px}.hero h1{color:var(--gold);font-size:36px}
+.sm{font-size:13px;color:var(--mut)}pre{white-space:pre-wrap;font:inherit}
+@media print{.side,.bot,.top,.note,button,#install{display:none!important}}

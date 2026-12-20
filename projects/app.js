@@ -1,0 +1,15 @@
+const iso=(d=0)=>new Date(Date.now()+d*864e5).toISOString().slice(0,10);
+const PR=()=>[['كفالة الأيتام',120000,78000],['السلة الغذائية',80000,52000],['سقيا الماء',50000,41000],['كسوة الشتاء',40000,12000],['إفطار صائم',60000,9000],['ترميم منازل',150000,64000]].map((p,i)=>({id:'p'+i,n:p[0],t:p[1],g:p[2]}));
+const SP=()=>['فاعل خير','أبو سعد','أم عبدالله','مجموعة الأمانة','أبو فهد','أسرة الراشد','أم سلمان','فاعلة خير'].map((k,i)=>({id:'s'+i,k,w:'يتيم رقم '+(i+1),m:200+i*50,e:iso(i*12-4)}));
+let P=DB.get('prj',PR),S=DB.get('spn',SP);const sv=()=>{DB.set('prj',P);DB.set('spn',S)};
+const f=n=>n.toLocaleString('ar-SA'),pc=p=>Math.min(100,Math.round(p.g/p.t*100)),mk=iso().slice(0,7);
+shell({title:'المشاريع والكفالات',tabs:[
+{id:'p',i:'🌱',l:'المشاريع',r(v){v.innerHTML=`<button class=btn id=ad>＋ مشروع جديد</button><br><br><div class=grid>${P.map(p=>`<div class=card><b>${esc(p.n)}</b><div class=lb><span>${f(p.g)} من ${f(p.t)} ر.س</span><b>${pc(p)}%</b></div><div class=bar><i style="width:${pc(p)}%"></i></div><button class="btn s o" data-a=${p.id}>＋ تحديث المبلغ</button></div>`).join('')}</div>`;
+$('#ad').onclick=()=>form('مشروع جديد',[{n:'n',l:'اسم المشروع'},{n:'t',l:'المستهدف',t:'number'},{n:'g',l:'المجموع حاليًا',t:'number'}],{g:0},r=>{P.push({...r,id:'p'+Date.now()});sv();refresh()});
+$$('[data-a]').forEach(b=>b.onclick=()=>form('إضافة مبلغ',[{n:'a',l:'المبلغ المضاف (ر.س)',t:'number'}],{},r=>{P.find(p=>p.id==b.dataset.a).g+=r.a;sv();refresh();toast('تم التحديث')}))}},
+{id:'s',i:'🤝',l:'الكفالات',r(v){const en=S.filter(s=>s.e.slice(0,7)==mk);v.innerHTML=(en.length?`<div class=note style="background:#b3412f22;border-color:var(--rd)">🔔 ${en.length} كفالات تنتهي هذا الشهر: ${en.map(s=>esc(s.k)).join('، ')}</div>`:'')+`<button class=btn id=ad>＋ كفالة جديدة</button><br><br><div class=grid>${S.map(s=>`<div class=card><b>${esc(s.k)}</b> ← ${esc(s.w)}<div class=sm>${f(s.m)} ر.س شهريًا · تنتهي ${s.e}</div>${s.e.slice(0,7)==mk?'<span class="tag rk">تنتهي هذا الشهر</span>':s.e<iso()?'<span class="tag wr">منتهية</span>':'<span class="tag ok">سارية</span>'}</div>`).join('')}</div>`;
+$('#ad').onclick=()=>form('كفالة جديدة',[{n:'k',l:'اسم الكافل'},{n:'w',l:'المكفول'},{n:'m',l:'المبلغ الشهري',t:'number'},{n:'e',l:'تاريخ الانتهاء',t:'date'}],{e:iso(180)},r=>{S.push({...r,id:'s'+Date.now()});sv();refresh()})}},
+{id:'r',i:'🖨',l:'التقرير',r(v){const T=P.reduce((a,p)=>a+p.t,0),G=P.reduce((a,p)=>a+p.g,0);
+const tx=`تقرير المشاريع والكفالات — ${iso()} (بيانات تجريبية)\n\n`+P.map(p=>`• ${p.n}: ${f(p.g)} / ${f(p.t)} ر.س (${pc(p)}%)`).join('\n')+`\n\nالإجمالي: ${f(G)} من ${f(T)} ر.س (${Math.round(G/T*100)}%)\nالكفالات السارية: ${S.filter(s=>s.e>=iso()).length} — تنتهي هذا الشهر: ${S.filter(s=>s.e.slice(0,7)==mk).length}`;
+v.innerHTML=`<div class=card><pre id=tx>${esc(tx)}</pre></div><div class=acts><button class=btn id=cp>نسخ</button><button class="btn o" onclick=print()>طباعة</button></div>`;
+$('#cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(tx);toast('تم النسخ')}}}]});
